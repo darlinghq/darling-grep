@@ -67,8 +67,8 @@ add_darling_executable(grep ${grep_sources})
 target_link_libraries(grep pcre)
 
 install(TARGETS grep
-	DESTINATION libexec/darling/bin)
+	DESTINATION libexec/darling/usr/bin)
 
 install(FILES grep.1 egrep.1 fgrep.1 DESTINATION libexec/darling/usr/share/man/man1)
-InstallSymlink("grep" "${CMAKE_INSTALL_PREFIX}/libexec/darling/bin/egrep")
-InstallSymlink("grep" "${CMAKE_INSTALL_PREFIX}/libexec/darling/bin/fgrep")
+InstallSymlink("grep" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/egrep")
+InstallSymlink("grep" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/fgrep")
