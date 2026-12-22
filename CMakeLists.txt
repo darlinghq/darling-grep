@@ -18,6 +18,11 @@ add_definitions(
 	-Wno-format
 )
 
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND NOT CMAKE_C_COMPILER_VERSION VERSION_LESS "15")
+	# K&R definitions and empty-parens declarations in vendored grep are valid before C23
+	add_compile_options(-Wno-deprecated-non-prototype)
+endif()
+
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -U_POSIX_C_SOURCE -D__DARWIN_UNIX03 -nostdinc -fblocks -fPIC -ggdb -O0")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -include ${CMAKE_CURRENT_SOURCE_DIR}/grep/config.h")
 
